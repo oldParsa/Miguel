@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "h6luB2bJXAY=",
+  "dgSpecHash": "OagywR2OdSk=",
   "success": true,
-  "projectFilePath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+  "projectFilePath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
   "expectedPackageFiles": [
     "/home/oldparsa/.nuget/packages/humanizer/2.14.1/humanizer.2.14.1.nupkg.sha512",
     "/home/oldparsa/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
@@ -114,9 +114,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "Package 'NuGet.Packaging' 6.12.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "projectPath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "warningLevel": 1,
-      "filePath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "filePath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "libraryId": "NuGet.Packaging",
       "targetGraphs": [
         "net10.0"
@@ -126,9 +126,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "Package 'NuGet.Protocol' 6.12.1 has a known low severity vulnerability, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "projectPath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "warningLevel": 1,
-      "filePath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "filePath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "libraryId": "NuGet.Protocol",
       "targetGraphs": [
         "net10.0"

@@ -5270,11 +5270,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "projectUniqueName": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "projectName": "COMP2139-ICE",
-      "projectPath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/COMP2139-ICE.csproj",
+      "projectPath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/COMP2139-ICE.csproj",
       "packagesPath": "/home/oldparsa/.nuget/packages/",
-      "outputPath": "/home/oldparsa/RiderProjects/test/COMP2139-ICE/obj/",
+      "outputPath": "/home/oldparsa/RiderProjects/COMP2139-ICE/COMP2139-ICE/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/oldparsa/.nuget/NuGet/NuGet.Config"

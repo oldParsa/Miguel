@@ -15,6 +15,9 @@
     in a table. Otherwise, a message is shown indicating
     that no projects are available.
 *@
+
+<a asp-action="Create" class="btn btn-primary mb-3">Create a New Project</a>
+
 @if (Model.Any())
 {
     <table class="table">
@@ -26,6 +29,7 @@
             <th>ID</th>
             <th>Name</th>
             <th>Description</th>
+            <th>Action</th>
 
             <!-- Additional project properties can be added here -->
         </tr>
@@ -50,6 +54,11 @@
                 <td>@project.Description</td>
 
                 <!-- Additional project properties can be displayed here -->
+                <td>
+                    <a asp-action="Details" asp-route-id="@project.ProjectId" class="btn btn-info">Details</a>
+                    
+                    <a asp-action="Delete" asp-route-id="@project.ProjectId" class="btn btn-danger">Delete</a>
+                </td>
 
             </tr>
         }

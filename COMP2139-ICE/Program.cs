@@ -20,6 +20,8 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/Home/NotFound", "?statusCode={0}");
+
 app.UseHttpsRedirection();
 app.UseRouting();
 

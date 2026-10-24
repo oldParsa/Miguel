@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "Humanizer/2.14.1": {
@@ -5478,25 +5478,26 @@
     ]
   },
   "packageFolders": {
-    "/home/oldparsa/.nuget/packages/": {}
+    "C:\\Users\\Parsa\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/oldparsa/RiderProjects/COMP2139-F2026/COMP2139-ICE/COMP2139-ICE.csproj",
+      "projectUniqueName": "D:\\LearningProjects\\COMP2139-ICE\\COMP2139-F2026\\COMP2139-ICE\\COMP2139-ICE.csproj",
       "projectName": "COMP2139-ICE",
-      "projectPath": "/home/oldparsa/RiderProjects/COMP2139-F2026/COMP2139-ICE/COMP2139-ICE.csproj",
-      "packagesPath": "/home/oldparsa/.nuget/packages/",
-      "outputPath": "/home/oldparsa/RiderProjects/COMP2139-F2026/COMP2139-ICE/obj/",
+      "projectPath": "D:\\LearningProjects\\COMP2139-ICE\\COMP2139-F2026\\COMP2139-ICE\\COMP2139-ICE.csproj",
+      "packagesPath": "C:\\Users\\Parsa\\.nuget\\packages\\",
+      "outputPath": "D:\\LearningProjects\\COMP2139-ICE\\COMP2139-F2026\\COMP2139-ICE\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/oldparsa/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\Parsa\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "/usr/lib64/dotnet/library-packs": {},
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -5516,7 +5517,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
@@ -5565,7 +5566,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/10.0.111/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

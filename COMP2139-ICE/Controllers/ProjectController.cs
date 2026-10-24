@@ -188,7 +188,7 @@ public class ProjectController : Controller
         return NotFound();
     }
 
-    [HttpGet("Search/{searchString}")]
+    [HttpGet("Search/{searchString?}")]
     public async Task<IActionResult> Search(string searchString)
     {
         // Fetch all projects from the database as an IQueryable collection

@@ -66,4 +66,33 @@ public class HomeController : Controller
         // If searchType is invalid, redirect to Home page
         return RedirectToAction(nameof(Index), "Home");
     }
+    
+    [HttpGet]
+    public IActionResult missing(string searchType, string searchString)
+    {
+        // Ensure searchType is not null and handle case-insensitivity
+        searchType = searchType?.Trim().ToLower();  
+
+        // Ensure the search string is not empty
+        if (string.IsNullOrWhiteSpace(searchType) || string.IsNullOrWhiteSpace(searchString))
+        {
+            // Redirect back to home if the search is empty
+            return RedirectToAction(nameof(Index), "Home");
+        }
+
+        // Determine where to redirect based on search type
+        if (searchType == "missing")
+        {
+            // Redirect to Project search
+            return RedirectToAction(nameof(ProjectController.Search), "Project", new { searchString });
+        }
+        else if (searchType == "missing")
+        {               
+            // Redirect to ProjectTask search
+            return RedirectToAction(nameof(ProjectTaskController.Search), "ProjectTask", new { searchString });             
+        }
+
+        // If searchType is invalid, redirect to Home page
+        return RedirectToAction(nameof(Index), "Home");
+    }
 }

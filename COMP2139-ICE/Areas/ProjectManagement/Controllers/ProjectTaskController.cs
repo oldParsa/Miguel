@@ -10,48 +10,28 @@ namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 [Route("ProjectTask")]
 public class ProjectTaskController : Controller
 {
-    /// <summary>
-    /// Database context used to access application data.
-    /// </summary>
+    private readonly ILogger<ProjectController> _logger;
     private readonly ApplicationDbContext _context;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ProjectTaskController"/> class.
-    /// </summary>
-    /// <param name="context">Application database context.</param>
-    public ProjectTaskController(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-
-    /// <summary>
-    /// Displays all tasks that belong to a specific project.
-    /// </summary>
-    /// <param name="projectId">The project identifier.</param>
-    /// <returns>A list of project tasks.</returns>
+    
     [HttpGet("Index/{projectId:int}")]
-    public IActionResult Index(int projectId)
+    public async Task<IActionResult> Index(int projectId)
     {
-        var tasks = _context.ProjectTasks
+        var tasks = await _context.ProjectTasks
                             .Where(t => t.ProjectId == projectId)
-                            .ToList();
+                            .ToListAsync();
 
         ViewBag.ProjectId = projectId;
+        _logger.LogInformation("Getting all projects");
 
         return View(tasks);
     }
-
-    /// <summary>
-    /// Displays the details of a selected project task.
-    /// </summary>
-    /// <param name="id">The task identifier.</param>
-    /// <returns>The task details view.</returns>
+    
     [HttpGet("Details/{id:int}")]
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var task = _context.ProjectTasks
+        var task = await _context.ProjectTasks
                            .Include(t => t.Project)
-                           .FirstOrDefault(t => t.ProjectTaskId == id);
+                           .FirstOrDefaultAsync(t => t.ProjectTaskId == id);
 
         if (task == null)
         {
@@ -60,16 +40,11 @@ public class ProjectTaskController : Controller
 
         return View(task);
     }
-
-    /// <summary>
-    /// Displays the Create Task form.
-    /// </summary>
-    /// <param name="projectId">The project identifier.</param>
-    /// <returns>The Create view.</returns>
+    
     [HttpGet("Create/{projectId:int}")]
-    public IActionResult Create(int projectId)
+    public async Task<IActionResult> Create(int projectId)
     {
-        var project = _context.Projects.Find(projectId);
+        var project = await _context.Projects.FindAsync(projectId);
 
         if (project == null)
         {
@@ -85,21 +60,17 @@ public class ProjectTaskController : Controller
 
         return View(task);
     }
-
-    /// <summary>
-    /// Creates a new project task.
-    /// </summary>
-    /// <param name="task">The task to create.</param>
-    /// <returns>Redirects to the task list if successful.</returns>
+    
     [HttpPost("Create/{projectId:int}")]
     [ValidateAntiForgeryToken]
-    public IActionResult Create([Bind("Title", "Description", "ProjectId")] ProjectTask task)
+    public async Task<IActionResult> Create([Bind("Title", "Description", "ProjectId")] ProjectTask task)
     {
         if (ModelState.IsValid)
         {
-            _context.ProjectTasks.Add(task);
-            _context.SaveChanges();
-
+            await _context.ProjectTasks.AddAsync(task);
+            await _context.SaveChangesAsync();
+            
+            _logger.LogInformation("Created new projectTask");
             return RedirectToAction(nameof(Index), new { projectId = task.ProjectId });
         }
 
@@ -111,18 +82,13 @@ public class ProjectTaskController : Controller
 
         return View(task);
     }
-
-    /// <summary>
-    /// Displays the Edit Task form.
-    /// </summary>
-    /// <param name="id">The task identifier.</param>
-    /// <returns>The Edit view.</returns>
+    
     [HttpGet("Edit/{id:int}")]
-    public IActionResult Edit(int id)
+    public async Task<IActionResult> Edit(int id)
     {
-        var task = _context.ProjectTasks
+        var task = await _context.ProjectTasks
                            .Include(t => t.Project)
-                           .FirstOrDefault(t => t.ProjectTaskId == id);
+                           .FirstOrDefaultAsync(t => t.ProjectTaskId == id);
 
         if (task == null)
         {
@@ -137,16 +103,10 @@ public class ProjectTaskController : Controller
 
         return View(task);
     }
-
-    /// <summary>
-    /// Updates an existing project task.
-    /// </summary>
-    /// <param name="id">The task identifier.</param>
-    /// <param name="task">The updated task information.</param>
-    /// <returns>Redirects to the task list if successful.</returns>
+    
     [HttpPost("Edit/{id:int}")]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(
+    public async Task<IActionResult> Edit(
         int id,
         [Bind("ProjectTaskId", "Title", "Description", "ProjectId")] ProjectTask task)
     {
@@ -158,7 +118,7 @@ public class ProjectTaskController : Controller
         if (ModelState.IsValid)
         {
             _context.ProjectTasks.Update(task);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index), new { projectId = task.ProjectId });
         }
@@ -172,17 +132,12 @@ public class ProjectTaskController : Controller
         return View(task);
     }
 
-    /// <summary>
-    /// Displays the Delete confirmation page.
-    /// </summary>
-    /// <param name="id">The task identifier.</param>
-    /// <returns>The Delete confirmation view.</returns>
     [HttpGet("Delete/{id:int}")]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var task = _context.ProjectTasks
+        var task = await _context.ProjectTasks
                            .Include(t => t.Project)
-                           .FirstOrDefault(t => t.ProjectTaskId == id);
+                           .FirstOrDefaultAsync(t => t.ProjectTaskId == id);
 
         if (task == null)
         {
@@ -191,17 +146,12 @@ public class ProjectTaskController : Controller
 
         return View(task);
     }
-
-    /// <summary>
-    /// Deletes the selected project task.
-    /// </summary>
-    /// <param name="projectTaskId">The task identifier.</param>
-    /// <returns>Redirects to the task list if successful.</returns>
+    
     [HttpPost("DeleteConfirmed/{id:int}")]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteConfirmed(int projectTaskId)
+    public async Task<IActionResult> DeleteConfirmed(int projectTaskId)
     {
-        var task = _context.ProjectTasks.Find(projectTaskId);
+        var task = await _context.ProjectTasks.FindAsync(projectTaskId);
 
         if (task == null)
         {
@@ -209,8 +159,9 @@ public class ProjectTaskController : Controller
         }
 
         _context.ProjectTasks.Remove(task);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
 
+        _logger.LogInformation("Project task deleted");
         return RedirectToAction(nameof(Index), new { projectId = task.ProjectId });
     }
     

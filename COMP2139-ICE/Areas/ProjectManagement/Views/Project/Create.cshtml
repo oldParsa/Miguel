@@ -1,95 +1,61 @@
-@* Specifies that this view expects a Project object. *@
-@model Project
+@* specifies that this view expects a Project object *@ 
+@model Project    
 
-@{
-    // Sets the page title displayed in the browser.
-    ViewData["Title"] = "Create Project";
-}
+@{ 
+    ViewData["Title"] = "Create Project"; // sets the title of the view to "Create Project". 
+} 
 
-<h2>Create Project</h2>
+<h2>Create Project</h2> 
 
-<!--
-This form sends the user's input to the Create action
-in the current controller using the HTTP POST method.
--->
-<form asp-action="Create" method="post">
-
-    <div class="form-group">
-
-        <!-- Label for the project name -->
-        <label asp-for="Name" class="control-label"></label>
-
-        <!-- Text box for entering the project name -->
-        <input asp-for="Name" class="form-control" />
-
-        <!-- Displays validation errors for the Name field -->
-        <span asp-validation-for="Name" class="text-danger"></span>
-
-    </div>
-
-    <div class="form-group">
-
-        <!-- Label for the project description -->
-        <label asp-for="Description" class="control-label"></label>
-
-        <!-- Multi-line text area for entering the project description -->
-        <textarea asp-for="Description" class="form-control"></textarea>
-
-        <!-- Displays validation errors for the Description field -->
-        <span asp-validation-for="Description" class="text-danger"></span>
-
-    </div>
-    
-    <!-- Lab 5 -->
+<!-- indicates that the form data will be submitted to the Create action of the current controller --> 
+<form asp-action="Create" method="post">  
     <div class="form-group"> 
-
-        <label asp-for="StartDate" class="control-label"></label> 
-
-        <input asp-for="StartDate" type="date" class="form-control" /> 
-
+        <!-- asp-for tag used to bind input fields to the corresponding model properties --> 
+        <label asp-for="Name" class="control-label"></label>   
+        <input asp-for="Name" class="form-control" /> 
+        <span asp-validation-for="Name" class="text-danger"></span> 
+    </div> 
+     
+    <div class="form-group"> 
+        <label asp-for="Description" class="control-label"></label> 
+        <textarea asp-for="Description" class="form-control"></textarea> 
+        <span asp-validation-for="Description" class="text-danger"></span> 
     </div> 
     
-    <div class="form-group">
-        <lable asp-for="EndDate" class="control-lable"></lable>
-        <input asp-for="EndDate" type="date" class="form-control">
+    <div class="form-group"> 
+        <label asp-for="StartDate" class="control-label"></label> 
+        <input asp-for="StartDate" type="date" class="form-control" /> 
+    </div> 
+    
+    <div class="form-group"> 
+        <label asp-for="EndDate" class="control-label"></label> 
+        <input asp-for="EndDate" type="date" class="form-control" /> 
     </div>
     
-    <div class="form-group">
-        <lable asp-for="Status" class="control-lable"></lable>
-        <select asp-for="Status" class="form-control">
-            <option value="">Select a Status</option>
-            <option value="New">New</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Complete">Complete</option>
-        </select>
-        
-        <div class="form-group">
-            <input type="submit" value="Create" class="btn btn-primary">
-            <a asp-action="Index" class="btn btn-warning">Back to List</a>
-        </div>
-    </div>  
+    <div class="form-group"> 
+    <label asp-for="Status" class="control-label">Status</label> 
+    <select asp-for="Status" class="form-control">
+        <option value="">Select a status</option>
+        <option value="New">New</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select> 
+    </div> 
+    
+    <!-- Include other fields as necessary --> 
+    <div class="form-group"> 
+        <input type="submit" value="Create" class="btn btn-primary" /> 
+    </div> 
+    <!-- Lab 5 --> 
+    <a asp-action="Index" class="btn btn-warning">Back to List</a> 
+</form> 
 
-    <!-- Additional input fields can be added here if needed. -->
-
-    <div class="form-group">
-
-        <!-- Submit button -->
-        <input type="submit"
-               value="Create"
-               class="btn btn-primary" />
-
-    </div>
-
-</form>
-
-<!--
-These scripts enable client-side validation based on
-the model's data annotation attributes, such as
-[Required], [StringLength], and [Range].
--->
-@section Scripts
-{
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+@* 
+The section Scripts block at the bottom includes client-side validation scripts 
+_ValidationScriptsPartial is by default available in Shared/ folder. 
+*@ 
+@section Scripts { 
+    @{ 
+        await Html.RenderPartialAsync("_ValidationScriptsPartial"); 
+    } 
 }

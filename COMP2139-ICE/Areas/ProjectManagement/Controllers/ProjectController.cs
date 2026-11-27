@@ -11,19 +11,22 @@ namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 [Route("Project")]
 public class ProjectController : Controller
 {
+    private readonly ILogger<ProjectController> _logger;
     private readonly ApplicationDbContext _context;
-    
-    public ProjectController(ApplicationDbContext context)
+
+    public ProjectController(ApplicationDbContext context, ILogger<ProjectController> logger)
     {
         _context = context;
+        _logger = logger;
     }
     
     // GET: Project/Index - Retrieves and displays all projects.
     [HttpGet("")]
-    public IActionResult Index() 
+    public async Task<IActionResult> Index() 
     {         
-        var projects = _context.Projects.ToList();
+        var projects = await _context.Projects.ToListAsync();
         
+        _logger.LogInformation("Getting all projects");
         return View(projects); 
     } 
 
@@ -31,15 +34,13 @@ public class ProjectController : Controller
     [HttpGet("Create")]
     public IActionResult Create()
     {
-        _context.SaveChanges();
-        
         return View();
     }
     
     // POST: Project/Create - Processes new project submission and saves it to the database.
     [HttpPost("Create")] 
     [ValidateAntiForgeryToken] 
-    public IActionResult Create(Project project) 
+    public async Task<IActionResult> Create(Project project) 
 
     { 
 
@@ -55,10 +56,11 @@ public class ProjectController : Controller
 
  
 
-            _context.Projects.Add(project); 
+            await _context.Projects.AddAsync(project); 
 
-            _context.SaveChanges(); 
-
+            await _context.SaveChangesAsync(); 
+            
+            _logger.LogInformation("Project created");
             return RedirectToAction("Index"); 
 
         } 
@@ -89,10 +91,10 @@ public class ProjectController : Controller
     
     // GET: Project/Details/{id} - Displays details for a specific project.
     [HttpGet("Details/{id:int}")]
-    public IActionResult Details(int id) 
+    public async Task<IActionResult> Details(int id) 
     {   
         
-        var project = _context.Projects.FirstOrDefault(p => p.ProjectId == id);
+        var project = await _context.Projects.FirstOrDefaultAsync(p => p.ProjectId == id);
         
         if (project == null)
         {
@@ -104,9 +106,9 @@ public class ProjectController : Controller
 
     // GET: Project/Edit/{id} - Renders the edit view for an existing project.
     [HttpGet("Edit/{id:int}")]
-    public IActionResult Edit(int id)
+    public async Task<IActionResult> Edit(int id)
     {
-       var project = _context.Projects.Find(id);
+       var project = await _context.Projects.FindAsync(id);
 
         if (project == null)
         {
@@ -119,7 +121,7 @@ public class ProjectController : Controller
     // POST: Project/Edit/{id} - Updates an existing project in the database.
     [HttpPost("Edit/{id:int}")]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(int id, [Bind("ProjectId,Name,Description")] Project project) 
+    public async Task<IActionResult> Edit(int id, [Bind("ProjectId,Name,Description")] Project project) 
     { 
         if (id != project.ProjectId) 
         { 
@@ -131,11 +133,11 @@ public class ProjectController : Controller
             try 
             { 
                 _context.Projects.Update(project); 
-                _context.SaveChanges(); 
+                await _context.SaveChangesAsync(); 
             } 
             catch (DbUpdateConcurrencyException) 
             { 
-                if (!ProjectExists(project.ProjectId)) 
+                if (!await ProjectExists(project.ProjectId)) 
                 { 
                     return NotFound(); 
                 } 
@@ -151,16 +153,16 @@ public class ProjectController : Controller
         return View(project); 
     } 
     
-    private bool ProjectExists(int id) 
+    private async Task<bool> ProjectExists(int id) 
     { 
-        return _context.Projects.Any(e => e.ProjectId == id); 
+        return await _context.Projects.AnyAsync(e => e.ProjectId == id); 
     }
 
     // GET: Project/Delete/{id} - Renders the delete confirmation view for a specific project.
     [HttpGet("Delete/{id:int}")]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var project = _context.Projects.FirstOrDefault(p => p.ProjectId == id);
+        var project = await _context.Projects.FirstOrDefaultAsync(p => p.ProjectId == id);
 
         if (project == null)
         {
@@ -173,16 +175,16 @@ public class ProjectController : Controller
     // POST: Project/DeleteConfirmed/{id} - Confirms and executes the deletion of a project.
     [HttpPost("DeleteConfirmed/{id:int}")]
     [ValidateAntiForgeryToken]
-    public IActionResult DeleteConfirmed(int id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var project = _context.Projects.Find(id);
+        var project = await _context.Projects.FindAsync(id);
         
         if (project != null)
         {   
             _context.Projects.Remove(project);
-            _context.SaveChanges();
-            
-            
+           await _context.SaveChangesAsync();
+
+           _logger.LogInformation("Project deleted");
             return RedirectToAction("Index");
         }
         

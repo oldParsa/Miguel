@@ -16,11 +16,29 @@
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.Design" Version="1.1.0" />
+      <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+      <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+      <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Views\ProjectTask\" />
-      <Folder Include="Views\Project\" />
+      <Folder Include="Areas\ProjectManagement\Views\Shared\" />
+      <Folder Include="Logs\" />
+      <Folder Include="Views\Shared\DisplayTemplates\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Views\Shared\DisplayTemplates\DateTime.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\DisplayTemplates\ProjectDescription.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\DisplayTemplates\ProjectName.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\DisplayTemplates\ProjectTaskTitle.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Areas\ProjectManagement\Views\Shared\DisplayTemplates\DateTime.cshtml" />
+      <AdditionalFiles Include="Areas\ProjectManagement\Views\Shared\DisplayTemplates\ProjectDescription.cshtml" />
+      <AdditionalFiles Include="Areas\ProjectManagement\Views\Shared\DisplayTemplates\ProjectName.cshtml" />
+      <AdditionalFiles Include="Areas\ProjectManagement\Views\Shared\DisplayTemplates\ProjectTaskTitle.cshtml" />
     </ItemGroup>
 
 </Project>

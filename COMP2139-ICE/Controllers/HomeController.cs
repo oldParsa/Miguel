@@ -2,7 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using COMP2139_ICE.Models;
 
-namespace COMP2139_ICE.Controllers;
+namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 
 public class HomeController : Controller
 {

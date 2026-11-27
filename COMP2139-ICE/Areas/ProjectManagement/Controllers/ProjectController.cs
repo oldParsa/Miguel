@@ -1,12 +1,13 @@
 using COMP2139_ICE.Data;
-using COMP2139_ICE.Models;
+using COMP2139_ICE.Areas.ProjectManagement.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace COMP2139_ICE.Controllers;
+namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 
 // Controller responsible for managing Project CRUD operations in the COMP2139 ICE application.
 
+[Area("ProjectManagement")]
 [Route("Project")]
 public class ProjectController : Controller
 {

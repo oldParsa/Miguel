@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using COMP2139_ICE.Data;     
-using COMP2139_ICE.Models;   
+using COMP2139_ICE.Areas.ProjectManagement.Models;
 
-namespace COMP2139_ICE.Controllers;
+namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 
+[Area("ProjectManagement")]
 [Route("ProjectTask")]
 public class ProjectTaskController : Controller
 {

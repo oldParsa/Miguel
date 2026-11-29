@@ -1,39 +1,87 @@
-﻿    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">COMP2139 GBC Project Management - Parsa Modheji</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+﻿<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <div class="container-fluid">
 
-                <form class="d-flex align-items-center" asp-controller="Home" asp-action="GeneralSearch" method="get">
-                    <div class="input-group">
-                        <input class="form-control me-2" type="text" placeholder="Search..." name="searchString" required>
+        <a class="navbar-brand"
+           asp-area=""
+           asp-controller="Home"
+           asp-action="Index">
+            <span class="fa-solid fa-star text-warning"></span>
+            COMP2139-ICE GBC Project Management - Parsa Modheji
+        </a>
 
-                        <select class="form-select me-2" name="searchType" required>
-                            <option value="" disabled selected>Select Search Type</option>
-                            <option value="Projects">Projects</option>
-                            <option value="Tasks">Tasks</option>
-                        </select>
-                        
-                        <button class="btn btn-outline-success" type="submit">
-                            <i class="fa fa-search"></i> Search
-                        </button>
-                    </div>
-                </form>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target=".navbar-collapse"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                <ul class="navbar-nav flex-grow-1 justify-content-end">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="ProjectManagement" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i>Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="ProjectManagement" asp-controller="Home" asp-action="About"><i class="fa-regular fa-address-card"></i>About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="ProjectManagement" asp-controller="Project" asp-action="Index"><i class="fa-regular fa-address-card"></i>Project</a>
-                    </li>
-                </ul>
-            </div>
+        <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+
+            <!-- Lab 6 -->
+            <!-- Search Form -->
+            <!-- Lab 6 - Search Form in Navbar -->
+            <form class="d-flex align-items-center"
+                  asp-area=""
+                  asp-controller="Home"
+                  asp-action="GeneralSearch"
+                  method="get">
+                <div class="input-group">
+
+                    <!-- Search Input -->
+                    <input class="form-control me-2"
+                           type="text"
+                           placeholder="Search..."
+                           name="searchString"
+                           required>
+
+                    <!-- Dropdown for Search Type -->
+                    <select class="form-select me-2"
+                            name="searchType"
+                            required>
+                        <option value="" disabled selected>Select Search Type</option>
+                        <option value="Projects">Projects</option>
+                        <option value="Tasks">Tasks</option>
+                    </select>
+
+                    <!-- Search Button -->
+                    <button class="btn btn-outline-success" type="submit">
+                        <i class="fa fa-search"></i>Search
+                    </button>
+                </div>
+            </form>
+
+            <ul class="navbar-nav flex-grow-1 justify-content-end">
+                <li class="nav-item">
+                    <a class="nav-link text-dark"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+                        <i class="fa-solid fa-home"></i>Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-dark"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="About">
+                        <i class="fa-solid fa-user"></i>About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-dark"
+                       asp-area="ProjectManagement"
+                       asp-controller="Project"
+                       asp-action="Index">
+                        <i class="fa-solid fa-cog"></i>Project
+                    </a>
+                </li>
+            </ul>
         </div>
-    </nav>
+    </div>
+</nav>

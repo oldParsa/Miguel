@@ -1,0 +1,11 @@
+﻿@page
+@model COMP2139_ICE.Areas.Identity.Pages.Account.LoginModel
+<h1>Login</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Input.Email"></label><input asp-for="Input.Email" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Input.Password"></label><input asp-for="Input.Password" class="form-control" /></div>
+    <div class="mb-3"><input asp-for="Input.RememberMe" /> <label asp-for="Input.RememberMe"></label></div>
+    <button class="btn btn-primary">Log in</button> <a asp-page="Register">Register</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

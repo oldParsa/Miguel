@@ -53,26 +53,25 @@ namespace COMP2139_ICE.Migrations
                     b.ToTable("Projects");
                 });
 
-            modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.ProjectComments", b =>
+            modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.ProjectComment", b =>
                 {
-                    b.Property<int>("ProjectCommentId")
+                    b.Property<int>("CommentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ProjectCommentId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("CommentId"));
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
+                        .HasColumnType("text");
 
-                    b.Property<DateTime>("DatePosted")
+                    b.Property<DateTime>("CreatedDate")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ProjectId")
                         .HasColumnType("integer");
 
-                    b.HasKey("ProjectCommentId");
+                    b.HasKey("CommentId");
 
                     b.HasIndex("ProjectId");
 
@@ -107,10 +106,10 @@ namespace COMP2139_ICE.Migrations
                     b.ToTable("ProjectTasks");
                 });
 
-            modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.ProjectComments", b =>
+            modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.ProjectComment", b =>
                 {
                     b.HasOne("COMP2139_ICE.Areas.ProjectManagement.Models.Project", "Project")
-                        .WithMany()
+                        .WithMany("ProjectComments")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -121,7 +120,7 @@ namespace COMP2139_ICE.Migrations
             modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.ProjectTask", b =>
                 {
                     b.HasOne("COMP2139_ICE.Areas.ProjectManagement.Models.Project", "Project")
-                        .WithMany("Tasks")
+                        .WithMany("ProjectTasks")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -131,7 +130,9 @@ namespace COMP2139_ICE.Migrations
 
             modelBuilder.Entity("COMP2139_ICE.Areas.ProjectManagement.Models.Project", b =>
                 {
-                    b.Navigation("Tasks");
+                    b.Navigation("ProjectComments");
+
+                    b.Navigation("ProjectTasks");
                 });
 #pragma warning restore 612, 618
         }

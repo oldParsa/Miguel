@@ -1,53 +1,86 @@
 @model Project 
 @{
-    ViewData["Title"] = "Project Details";  // Sets the title of the view to "Project Details"
+    // Sets the page title displayed in the browser.
+    ViewData["Title"] = "Project Details";
 }
 
-@* Completely update for Lab 9 *@
+<h2>Project Details</h2>
 
-<div class="container mt-4">
-    <h2>@ViewData["Title"]</h2>
+<div class="card">
 
-    <div class="card mb-3">
-        <div class="card-body">
-            <h3 class="card-title">@Html.DisplayFor(model => model.Name, "ProjectName")</h3>
-            <p class="card-text">@Html.DisplayFor(model => model.Description,  "ProjectDescription")</p>
+    <div class="card-body">
 
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><strong>Project ID:</strong> @Model.ProjectId</li>
-                <li class="list-group-item"><strong>Start Date:</strong> @Html.DisplayFor(model => model.StartDate, "DateTime")</li>
-                <li class="list-group-item"><strong>End Date:</strong> @Html.DisplayFor(model => model.EndDate, "DateTime")</li>
-                <li class="list-group-item"><strong>Status:</strong>@Html.DisplayFor(model => model.Status, "ProjectName")</li>
-            </ul>
-
-            <div class="mt-3">
-                <a asp-action="Edit" asp-route-id="@Model.ProjectId" class="btn btn-primary">Edit</a>
-                <a asp-action="Index" asp-controller="Project" class="btn btn-secondary">Back to Projects</a>
-            </div>
+        <!-- Displays the project name as the card title -->
+        <h3 class="card-title">
+            @Html.DisplayFor(model => model.Name, "ProjectName")
+        </h3>
+        <!-- Displays the project description -->
+        <div class="card-text">
+            @Html.DisplayFor(model => model.Description, "ProjectDescription")
         </div>
-    </div>
+        <!--
+        Displays project information using a definition list.
 
-    <div id="projectComments">
-        <h3>Comments</h3>
-        <div id="commentsList" class="comments-container">
-            <!-- Comments will be loaded here using AJAX -->
-        </div>
-        <form id="addCommentForm" class="mt-3">
-            <input type="hidden" name="ProjectId" value="@Model.ProjectId" />
-            <div class="form-group">
-                <textarea name="Content" class="form-control" placeholder="Add a comment..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-success">Post Comment</button>
-        </form>
+        <dl> = Definition List
+        <dt> = Definition Term (label)
+        <dd> = Definition Description (value)
+        -->
+        <dl class="row">
+
+            <!-- Displays the Project ID -->
+            <dt class="col-sm-3">Project ID</dt>
+            <dd class="col-sm-9">@Model.ProjectId</dd>
+            <dt class="col-sm-3">Start Date</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.StartDate, "DateTime")
+            </dd>
+            <dt class="col-sm-3">End Date</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.EndDate, "DateTime")
+            </dd>
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Status)</dd>
+        </dl>
+
+        @await Component.InvokeAsync("ProjectSummary", new { projectId = Model.ProjectId })
+
+        <!--
+        Edit button.
+        The asp-route-id tag helper passes the current
+        ProjectId to the Edit action.
+        -->
+        <a asp-action="Edit"
+           asp-route-id="@Model.ProjectId"
+           class="btn btn-primary">
+            Edit
+        </a>
+
+        <!-- Returns the user to the project list -->
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back to List
+        </a>
     </div>
 </div>
 
+<section class="card mt-4" id="project-comments"
+         data-get-url="@Url.Action("GetComment", "ProjectComment", new { area = "ProjectManagement", projectId = Model.ProjectId })"
+         data-post-url="@Url.Action("AddComment", "ProjectComment", new { area = "ProjectManagement" })">
+    <div class="card-body">
+        <h3>Comments</h3>
+        <div id="comments-list" aria-live="polite">Loading comments...</div>
+        <form id="comment-form" action="@Url.Action("AddComment", "ProjectComment", new { area = "ProjectManagement" })" method="post" class="mt-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="ProjectId" value="@Model.ProjectId" />
+            <label for="comment-content" class="form-label">Add a comment</label>
+            <textarea id="comment-content" name="Content" class="form-control" rows="3"
+                      placeholder="Add a comment..." maxlength="2000" required></textarea>
+            <button type="submit" class="btn btn-success mt-2">Post Comment</button>
+            <p id="comment-status" role="status" class="mt-2 mb-0"></p>
+        </form>
+    </div>
+</section>
+
 @section Scripts {
-    <script src="~/js/projectComments.js"></script>
-    <script>
-        $(document).ready(function () {
-            var projectId = $('#projectComments input[name="ProjectId"]').val();
-            loadComments(projectId);
-        });
-    </script>
+    <script src="~/js/projectComments.js" asp-append-version="true"></script>
 }

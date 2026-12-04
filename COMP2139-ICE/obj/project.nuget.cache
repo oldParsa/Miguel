@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "YnJQxFIB0sE=",
+  "dgSpecHash": "DO7XQRZ3Eq0=",
   "success": true,
   "projectFilePath": "D:\\LearningProjects\\COMP2139-ICE\\COMP2139-F2026\\COMP2139-ICE\\COMP2139-ICE.csproj",
   "expectedPackageFiles": [
@@ -54,6 +54,7 @@
     "C:\\Users\\Parsa\\.nuget\\packages\\humanizer.core.zh-cn\\2.14.1\\humanizer.core.zh-cn.2.14.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\humanizer.core.zh-hans\\2.14.1\\humanizer.core.zh-hans.2.14.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\humanizer.core.zh-hant\\2.14.1\\humanizer.core.zh-hant.2.14.1.nupkg.sha512",
+    "C:\\Users\\Parsa\\.nuget\\packages\\mailkit\\5.0.0\\mailkit.5.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.0\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\10.0.0\\microsoft.aspnetcore.identity.ui.10.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.aspnetcore.razor.language\\6.0.24\\microsoft.aspnetcore.razor.language.6.0.24.nupkg.sha512",
@@ -107,6 +108,7 @@
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.visualstudio.web.codegeneration.templating\\10.0.2\\microsoft.visualstudio.web.codegeneration.templating.10.0.2.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.visualstudio.web.codegeneration.utils\\10.0.2\\microsoft.visualstudio.web.codegeneration.utils.10.0.2.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\microsoft.visualstudio.web.codegenerators.mvc\\10.0.2\\microsoft.visualstudio.web.codegenerators.mvc.10.0.2.nupkg.sha512",
+    "C:\\Users\\Parsa\\.nuget\\packages\\mimekit.core\\5.0.0\\mimekit.core.5.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\netstandard.library\\1.6.1\\netstandard.library.1.6.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512",
@@ -122,6 +124,8 @@
     "C:\\Users\\Parsa\\.nuget\\packages\\nuget.projectmodel\\6.12.1\\nuget.projectmodel.6.12.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\nuget.protocol\\6.12.1\\nuget.protocol.6.12.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\nuget.versioning\\6.12.1\\nuget.versioning.6.12.1.nupkg.sha512",
+    "C:\\Users\\Parsa\\.nuget\\packages\\polly\\8.9.1\\polly.8.9.1.nupkg.sha512",
+    "C:\\Users\\Parsa\\.nuget\\packages\\polly.core\\8.9.1\\polly.core.8.9.1.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\serilog\\4.4.0\\serilog.4.4.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\serilog.aspnetcore\\11.0.0\\serilog.aspnetcore.11.0.0.nupkg.sha512",
     "C:\\Users\\Parsa\\.nuget\\packages\\serilog.extensions.hosting\\11.0.0\\serilog.extensions.hosting.11.0.0.nupkg.sha512",

@@ -132,7 +132,7 @@ public class ProjectController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
         int id,
-        [Bind("ProjectId,Name,Description")] Project project)
+        [Bind("ProjectId,Name,Description,StartDate,EndDate,Status")] Project project)
     {
         // Verify that the route ID matches the project ID
         if (id != project.ProjectId)
@@ -153,6 +153,9 @@ public class ProjectController : Controller
             // Update only the editable fields
             existingProject.Name = project.Name;
             existingProject.Description = project.Description;
+            existingProject.StartDate = ToUtc(project.StartDate);
+            existingProject.EndDate = ToUtc(project.EndDate);
+            existingProject.Status = project.Status;
 
             try
             {

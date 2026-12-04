@@ -23,7 +23,27 @@
         <span asp-validation-for="Description" class="text-danger"></span> 
     </div> 
 
-    <!-- Include additional fields as necessary --> 
+    <div class="form-group">
+        <label asp-for="StartDate" class="control-label"></label>
+        <input asp-for="StartDate" type="date" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="EndDate" class="control-label"></label>
+        <input asp-for="EndDate" type="date" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Status" class="control-label">Status</label>
+        <select asp-for="Status" class="form-control">
+            <option value="New">New</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Complete">Complete</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
 
     <div class="form-group mt-3"> 
         <input type="submit" value="Save" class="btn btn-primary" /> 

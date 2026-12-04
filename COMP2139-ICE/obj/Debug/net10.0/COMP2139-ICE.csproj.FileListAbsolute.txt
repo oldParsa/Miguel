@@ -1830,7 +1830,6 @@ D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\s
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\COMP2139.7F31028D.Up2Date
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\COMP2139-ICE.genruntimeconfig.cache
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\ref\COMP2139-ICE.dll
-D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\compressed\iepd8p73de-{0}-se48ehjs4f-se48ehjs4f.gz
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\Microsoft.Extensions.Configuration.dll
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Abstractions.dll
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Binder.dll
@@ -1927,3 +1926,8 @@ D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\c
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\compressed\nezrqnk58p-{0}-muycvpuwrr-muycvpuwrr.gz
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\compressed\v0zgfp0y55-{0}-87fc7y1x7t-87fc7y1x7t.gz
 D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
+D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\MailKit.dll
+D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\MimeKit.Core.dll
+D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\Polly.dll
+D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\bin\Debug\net10.0\Polly.Core.dll
+D:\LearningProjects\COMP2139-ICE\COMP2139-F2026\COMP2139-ICE\obj\Debug\net10.0\compressed\iepd8p73de-{0}-kgsokd07ch-kgsokd07ch.gz

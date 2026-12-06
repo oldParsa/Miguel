@@ -21,7 +21,7 @@ public class ProjectController : Controller
         // Assign the injected database context to the private field
         _context = context;
         _logger = logger;
-        _cache = cache;
+        _cache = cache; 
     }
     
     // GET: Project/Index - Retrieves and displays all projects.

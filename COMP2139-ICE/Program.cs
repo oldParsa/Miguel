@@ -41,7 +41,7 @@ app.MapStaticAssets();
 
 // Lab 7: area routing must precede the default route.
 app.MapControllerRoute(
-        name: "area",
+        name: "area", 
         pattern: "{area:exists}/{controller=Project}/{action=Index}/{id?}")
     .WithStaticAssets();
 

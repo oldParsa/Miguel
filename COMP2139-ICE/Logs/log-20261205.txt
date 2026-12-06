@@ -1,0 +1,24 @@
+2026-12-05 21:14:43.430 -05:00 [WRN] Failed to determine the https port for redirect.
+2026-12-05 21:14:43.899 -05:00 [INF] HTTP GET / responded 200 in 483.6595 ms
+2026-12-05 21:14:43.918 -05:00 [INF] HTTP GET /COMP2139_ICE12.styles.css responded 404 in 3.4289 ms
+2026-12-05 21:14:43.932 -05:00 [INF] HTTP GET /js/site.js responded 200 in 14.4071 ms
+2026-12-05 21:14:43.932 -05:00 [INF] HTTP GET /css/site.css responded 200 in 18.4703 ms
+2026-12-05 21:14:43.933 -05:00 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 200 in 20.1902 ms
+2026-12-05 21:14:43.934 -05:00 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 200 in 18.6750 ms
+2026-12-05 21:14:43.934 -05:00 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 200 in 19.2106 ms
+2026-12-05 21:14:44.019 -05:00 [INF] HTTP GET /Home/NotFound/404 responded 404 in 75.3754 ms
+2026-12-05 21:14:44.096 -05:00 [INF] HTTP GET /js/site.js responded 200 in 3.9965 ms
+2026-12-05 21:14:44.208 -05:00 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 200 in 18.8501 ms
+2026-12-05 21:14:44.232 -05:00 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 200 in 43.3507 ms
+2026-12-05 21:14:58.566 -05:00 [INF] Displaying 1 projects
+2026-12-05 21:14:58.939 -05:00 [INF] HTTP GET /ProjectManagement/Project/Index responded 200 in 2097.5420 ms
+2026-12-05 21:14:58.950 -05:00 [INF] HTTP GET /COMP2139_ICE12.styles.css responded 404 in 0.2420 ms
+2026-12-05 21:14:58.952 -05:00 [INF] HTTP GET /css/site.css responded 200 in 1.7273 ms
+2026-12-05 21:14:58.952 -05:00 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 200 in 1.3826 ms
+2026-12-05 21:14:58.952 -05:00 [INF] HTTP GET /js/site.js responded 200 in 0.6149 ms
+2026-12-05 21:14:58.953 -05:00 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 200 in 1.6073 ms
+2026-12-05 21:14:58.955 -05:00 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 200 in 2.0803 ms
+2026-12-05 21:14:58.960 -05:00 [INF] HTTP GET /js/site.js responded 200 in 0.7473 ms
+2026-12-05 21:14:58.961 -05:00 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 200 in 0.9547 ms
+2026-12-05 21:14:58.967 -05:00 [INF] HTTP GET /Home/NotFound/404 responded 404 in 3.7821 ms
+2026-12-05 21:14:58.986 -05:00 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 200 in 2.0641 ms

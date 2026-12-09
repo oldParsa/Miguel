@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using COMP2139_ICE.Models;
 
@@ -25,6 +26,8 @@ public class HomeController : Controller
         return View();
     }
     
+    // Lab 11 - Part 4.3: only Admin and Manager can see the About page
+    [Authorize(Roles = "Admin,Manager")]
     public IActionResult About()
     {
         return View();

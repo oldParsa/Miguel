@@ -1,5 +1,6 @@
 using COMP2139_ICE.Data;
 using COMP2139_ICE.Areas.ProjectManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
@@ -9,6 +10,8 @@ namespace COMP2139_ICE.Areas.ProjectManagement.Controllers;
 
 [Area("ProjectManagement")]
 [Route("[area]/[controller]/[action]/{id:int?}")]
+// Lab 11 - Part 4.2: only Admin and Manager can access projects
+[Authorize(Roles = "Admin,Manager")]
 public class ProjectController : Controller
 {
     private readonly ApplicationDbContext _context;
